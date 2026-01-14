@@ -1,1 +1,9 @@
-Welcome to the devoted-wp-start wiki!
+![Logo on Textured 600](https://github.com/user-attachments/assets/447ae2fa-3b73-4c60-9528-98bf221c47da)
+
+### Starting a new Devoted WordPress project?
+
+# Start here 👋 
+
+These docs are a work in progress.
+
+- Env Template [details](https://www.getfishtank.com/insights/best-practices-for-committing-env-files-to-version-control)
