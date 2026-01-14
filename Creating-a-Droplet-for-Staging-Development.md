@@ -1,0 +1,166 @@
+Quick start guide for: 
+
+1. Setting up a new DO droplet for hosting or development/staging.
+2. Installing and starting a Docker Environment on the droplet.
+3. Setting up automatic deployment actions from GitHub to the droplet.
+
+## Digital Ocean Setup
+
+To begin, we must first create a project and environment within DO.
+
+### Create a New Project
+
+- Start a new project within our Devoted Digital Ocean Team.
+- Give the project a meaningful, unique name related to the customer or site name.
+- Match the repo name, if possible.
+
+### Create a Droplet
+
+Within the project, create a new droplet.
+
+For most small projects or staging environments, choose the following settings:
+
+#### Typical Droplet Settings
+| Field | Setting | Notes |
+|---|---|---|
+|Region|New York|Or choose a location close to the client|
+|Image|Ubuntu|Latest LTS Version|
+|Droplet Type|Basic / Shared CPU|
+|CPU Options|Regular SSD|
+|Size|Select the smallest option appropriate for the project; you can always upsize it later.|Previously, we've needed at least a 2GB CPU to run a basic LAMP `docker-compose` environment|
+|Backups|Off|See details below.|
+|Authentication|SSH Key|
+|Additional Options|Enable only if necessary.|
+|Hostname|Match the repo name if possible. Append `-dev` for development/staging servers or `-prod` for production. |
+
+**Backup Notes:** typically we leave automated backups off until content entry begins. Database backups are automatically created during the development process (db exports for local dev, Tugboat, etc). During this phase, frequent backups (typically daily) are a byproduct of the work being done, making automated backups somewhat redundant. Since automated backups incur a cost, we typically leave them off until necessary. Once content entry begins, we enable automated backups and leave them on until launch (or forever, if we are hosting the project).
+
+[Droplet Features/Plan Details from DO Docs](https://docs.digitalocean.com/products/droplets/details/features/)
+
+### Configure Firewall
+
+- Go to your Droplet's dashboard, then `Networking > Firewall`
+- Use the existing Devoted firewall config where possible.
+
+## Initial Server Setup
+
+See also [Digital Ocean's Initial Setup Guide for Ubuntu](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu)
+
+1. Open the DO console for the droplet or ssh from your machine.
+2. Create a user for the project: `adduser projectuser`
+3. Grant admin privileges to the project user: `usermod -aG sudo projectuser`
+4. Enable SSH for the project user (copy the config from root): `rsync --archive --chown=projectuser:projectuser ~/.ssh /home/projectuser`
+5. Exit the root SSH session and open a new one using the project user you just created.
+6. Verify if Docker is installed: `which docker`
+7. Install Docker if it is not installed: [DO Guide to Install Docker on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04)
+
+## Create Backup Directories
+
+In the home directory for the project user you just created, create the following directories:
+
+`mkdir directory_name`
+
+| Directory | Purpose |
+|---|---|
+|`backup_assets`|Creating and storing zip archives of the project's image/file uploads (for example, the `wp-content/uploads` directory in WordPress|
+|`backup_db`|Storing database backups / sql dumps|
+
+These directories will be accessed by 1) tools that setup the local dev environment and 2) Tugboat preview instances.
+
+## Clone the Repo to the Droplet
+
+1. First verify an SSH key doesn't already exist. Look for the file: `~/.ssh/id_rsa.pub` in the new user home directory you created earlier.
+1. If there's no public key (likely not for a new user), generate a new one: `ssh-keygen`. Follow the prompts.
+1. Copy the contents of the `id_rsa.pub` file (use vim or `cat id_rsa.pub`).
+1. Paste the public key into `authorized_keys`.
+1. In a browser window, add a new key in your GitHub settings: `Profile > Settings > SSH and GPG keys > New SSH key`. Paste the public key here also.
+1. Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
+1. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
+1. Recreate any necessary files excluded by `.gitignore`, such as `.env`.
+
+## Initial Start of Docker Environment on Droplet
+
+You'll likely need to add the newly-created user to the `docker` group before you can run `docker` commands. See [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user).
+
+This error indicates the user lacks permission to run Docker:
+
+> ``` permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "[some_location_or_image]": dial unix /var/run/docker.sock: connect: permission denied ```
+
+1. Create the `docker` group if it does not already exist: `sudo groupadd docker`.
+1. Add your user to the `docker` group: `sudo usermod -aG docker $USER`.
+1. Log out/in, or reboot the Droplet. You may need to use the DO Console to reboot.
+1. After reboot, test with `docker run hello-world`.
+1. Switch to the project directory and run `docker compose up -d` to start the docker environment.
+1. Run build commands (if any) such as `docker exec container_name npm install` or `docker exec container_name composer install` — refer to your project's documentation.
+1. Verify the project is visible at the port Docker is serving the site (likely `:8000`).
+1. For WordPress, follow the setup/install process _or_ import an existing database (via `docker exec` or phpMyAdmin).
+
+## Setup Deployment Action
+
+We'll use SSH in a [GitHub Action](https://docs.github.com/en/actions) to connect to the Droplet and pull repo updates automatically. To do that, we must first create repository secrets that can be used by the action.
+
+Open your repository's secrets settings by going to:
+
+> Settings > Secrets & Variables > Actions > Repository Secrets > New repository secret
+
+...and create the following secrets:
+
+| Secret | Name Suggestion* | Value |
+|---|---|---|
+| Host | `DO_DEV_HOST` | Domain or IP Address of the Droplet |
+| Port | `DO_DEV_PORT` | Port on the Droplet to connect to via SSH, typically `22` |
+| Username | `DO_DEV_USERNAME` | Username you created above |
+| Key | `DO_DEV_SSH_KEY` | SSH key for the user, see above |
+
+<i>*Name suggestions/example for a development server, ie "<u>D</u>igital <u>O</u>cean Dev ______".</i>
+
+Next, configure the [action](https://docs.github.com/en/actions) that tells GitHub what to do.
+
+1. Create a `.github/workflows` directory in your project if it does not already exist.
+2. Create a new YAML file in this directory with a name that describes what the action will do. For example, `deploy-dev.yml` to deploy to a development server.
+3. Configure your action to deploy on pushes to the `dev` branch, or whichever branch is appropriate for your task. See [GitHub Action Workflow Syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) for details on how to configure a GitHub Action.
+4. Use the [Appleboy SSH Action](https://github.com/appleboy/ssh-action) to connect to the Droplet.
+5. Pass the Appleboy action the repository secrets you created above.
+6. Pass the Appleboy action a script to run once the ssh connection has been made. See the example below.
+
+```
+script: |
+    cd repo_name
+    git checkout dev
+    git pull origin dev
+    docker compose down
+    docker compose up -d
+```
+
+What the above example script for deployment does:
+
+1. Go to the project directory.
+2. Checkout the branch you want to deploy and pull it.
+3. Stop and restart Docker.
+
+## Optional: Configure Port Availability & HTTPS
+
+To use a domain name, we must configure a reverse proxy for the port Docker is serving the site (for example, `:8000`), and ensure the site is being served over HTTPS. The [Caddy](https://caddyserver.com/) webserver easily automates HTTPS and a reverse proxy.
+
+1. Follow Caddy's [Ubuntu Installation Instructions](https://caddyserver.com/docs/install#debian-ubuntu-raspbian).
+2. Create a `Caddyfile` in the project directory using a text editor of your choice, ie `nano Caddyfile`. [Caddyfile Docs](https://caddyserver.com/docs/caddyfile-tutorial)
+3. In the `Caddyfile`, enter the following configuration:
+
+```
+example.com {
+    reverse_proxy :8000
+}
+```
+
+<i>*Replace `example.com` with your domain and replace `:8000` with whatever port your Docker service is using.</i>
+
+4. Start the webserver in the background and verify it's working: `caddy start` or `sudo caddy start`
+5. If you make a change to the `Caddyfile` or change config via command line, don't forget to [reload the server](https://caddyserver.com/docs/command-line#caddy-reload) with `caddy reload`.
+
+[Full List of Caddy Commands](https://caddyserver.com/docs/command-line)
+
+### HTTPS
+
+Caddy will automatically provision a TLS certificate and serve over HTTPS. See Caddy's [Automatic HTTPS Docs](https://caddyserver.com/docs/automatic-https) for details and caveats.
+
+Additional configuration may be needed for Wildcard certificates for subdomains. [Example](https://caddyserver.com/docs/caddyfile/patterns#wildcard-certificates)
