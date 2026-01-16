@@ -131,7 +131,10 @@ Open your repository's secrets settings by going to:
 | Username | `DO_DEV_USERNAME` | Username you created above |
 | Key | `DO_DEV_SSH_KEY` | *Private* key you created above ending in `_actions` |
 
-<i>*Name suggestions/example for a development server, ie "<u>D</u>igital <u>O</u>cean Dev ______".</i>
+> <i>*Secret Names:<br />
+Name suggestions shown in example for a development server, ie "<u>D</u>igital <u>O</u>cean Dev ______".<br />
+If cloning a starter project, check for an existing deployment action with existing names.<br />
+The `devoted-wp-start` uses `DO_DROPLET_`</i>
 
 ### Create the Action
 
