@@ -69,14 +69,19 @@ These directories will be accessed by 1) tools that setup the local dev environm
 
 ## Clone the Repo to the Droplet
 
-1. First verify an SSH key doesn't already exist. Look for the file: `~/.ssh/id_rsa.pub` in the new user home directory you created earlier.
-1. If there's no public key (likely not for a new user), generate a new one: `ssh-keygen`. Follow the prompts.
-1. Copy the contents of the `id_rsa.pub` file (use vim or `cat id_rsa.pub`).
-1. Paste the public key into `authorized_keys`.
-1. In a browser window, add a new key in your GitHub settings: `Profile > Settings > SSH and GPG keys > New SSH key`. Paste the public key here also.
-1. Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
-1. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
-1. Recreate any necessary files excluded by `.gitignore`, such as `.env`.
+1. First verify an SSH key doesn't already exist. Look for files beginning with: `~/.ssh/id_` in the new user home directory you created earlier.
+1. If there's no public key (likely not for a new user), generate a new one: `ssh-keygen`. Follow the prompts and accept the default filename. This will be our *deploy key* that allows the server to pull from the repository. We'll create a different key for GitHub Actions later.
+1. Copy the contents of the public key you just created `cat .ssh/id_whatever.pub`*
+
+> <i>*Key may begin with `id_rsa` or `id_ed25519`. See [ssh-keygen on Wikipedia](https://en.wikipedia.org/wiki/Ssh-keygen) for details.</i>
+
+4. Open your repository settings in a browser window and go to `Deploy Keys` under `Security`.
+5. Add a new deploy key:
+  - Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
+  - Paste the contents of the public key into they `Key` field
+  - Ensure `Allow write access` is *unchecked*: we only want the server to be able to _read_ from the repo, not write to it.
+6. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
+7. Recreate any necessary files excluded by `.gitignore`, such as `.env`.
 
 ## Initial Start of Docker Environment on Droplet
 
@@ -97,7 +102,18 @@ This error indicates the user lacks permission to run Docker:
 
 ## Setup Deployment Action
 
-We'll use SSH in a [GitHub Action](https://docs.github.com/en/actions) to connect to the Droplet and pull repo updates automatically. To do that, we must first create repository secrets that can be used by the action.
+We'll use SSH in a [GitHub Action](https://docs.github.com/en/actions) to connect to the Droplet and pull repo updates automatically. To do that, we must first create repository secrets that can be used by the action. One of those secrets is _another_ ssh key that allows the action to connect to the server. Using two keys will prevent further damage if one key is compromised.
+
+### Create the Action SSH Key
+
+We'll follow mostly the same process as generating our deploy key above:
+
+1. On the server, run `ssh-keygen`.
+1. When generating the key, prepend the default name with `_action`.
+1. Copy the *public* part of the pair `cat .ssh/id_whatever_action.pub` and paste it into `authorized_keys`
+1. Copy the *private* part o the pair `cat .ssh/id_whatever_action` and paste it into Repository Secrets (more details below).
+
+### Add the Credentials to the Repository Secrets
 
 Open your repository's secrets settings by going to:
 
@@ -110,11 +126,15 @@ Open your repository's secrets settings by going to:
 | Host | `DO_DEV_HOST` | Domain or IP Address of the Droplet |
 | Port | `DO_DEV_PORT` | Port on the Droplet to connect to via SSH, typically `22` |
 | Username | `DO_DEV_USERNAME` | Username you created above |
-| Key | `DO_DEV_SSH_KEY` | SSH key for the user, see above |
+| Key | `DO_DEV_SSH_KEY` | *Private* key you created above ending in `_actions` |
 
 <i>*Name suggestions/example for a development server, ie "<u>D</u>igital <u>O</u>cean Dev ______".</i>
 
+### Create the Action
+
 Next, configure the [action](https://docs.github.com/en/actions) that tells GitHub what to do.
+
+> The `devoted-wp-start` project should already have this file created, so you can likely skip this step if you've cloned that repo to start your project.
 
 1. Create a `.github/workflows` directory in your project if it does not already exist.
 2. Create a new YAML file in this directory with a name that describes what the action will do. For example, `deploy-dev.yml` to deploy to a development server.
