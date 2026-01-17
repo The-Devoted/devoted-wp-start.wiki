@@ -168,6 +168,8 @@ What the above example script for deployment does:
 
 To use a domain name, we must configure a reverse proxy for the port Docker is serving the site (for example, `:8000`), and ensure the site is being served over HTTPS. The [Caddy](https://caddyserver.com/) webserver easily automates HTTPS and a reverse proxy.
 
+⚠️ Important: if using WordPress, ensure the "site url" fields configured during set up match the domain configured in Caddy!
+
 1. Follow Caddy's [Ubuntu Installation Instructions](https://caddyserver.com/docs/install#debian-ubuntu-raspbian).
 2. Create a `Caddyfile` in the project directory using a text editor of your choice, ie `nano Caddyfile`. [Caddyfile Docs](https://caddyserver.com/docs/caddyfile-tutorial)
 3. In the `Caddyfile`, enter the following configuration:
