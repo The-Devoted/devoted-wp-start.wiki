@@ -7,3 +7,4 @@
 These docs are a work in progress.
 
 - Env Template [details](https://www.getfishtank.com/insights/best-practices-for-committing-env-files-to-version-control)
+- Use generator for DB password in ^
