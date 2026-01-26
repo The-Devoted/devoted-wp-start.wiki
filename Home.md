@@ -13,3 +13,13 @@ These docs are a work in progress.
 
 - Change Permalinks to Post Name
 - Disallow comments
+
+## Adding Plugins
+
+```
+# Plugin
+$ docker exec wordpress composer require wpackagist-plugin/slug_of_plugin
+
+# Theme
+$ docker exec wordpress composer require wpackagist-theme/slug_of_theme
+```
