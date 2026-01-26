@@ -27,3 +27,17 @@ $ docker exec wordpress composer require wpackagist-theme/slug_of_theme
 ### Composer Auth
 
 An `auth.json` file must be created for plugins that require authorization (for example, ACF Pro). This file is ignored by git since it contains auth keys. It must be recreated on any environment that runs the site.
+
+### Existing Plugins
+
+The project requires the following plugins via composer.
+
+- [ ] Convert this list to a table, separate the docs links.
+
+- [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/)
+- [Smush](https://wordpress.org/plugins/wp-smushit/): Image Compression Tool
+- [Filebird](https://wordpress.org/plugins/filebird/) | [Docs](https://ninjateam.gitbook.io/filebird): Media Library Organizer
+- [Melapress Login Security](https://melapress.com/wordpress-login-security/): allows enforcement of login rules
+- [Rank Math](https://rankmath.com/): SEO tool
+
+To use ACF Pro, you must first purchase a license key.
