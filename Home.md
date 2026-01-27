@@ -46,5 +46,20 @@ To use ACF Pro, you must first purchase a license key.
 
 - Create the project within Tugboat.
 - In the project settings, create necessary environment variables (see tugboat's config.yml).
+- If using ACF Pro, create an environment variable to authenticate it (see below)
 - Copy the project's ssh key and add to the server's authorized_keys.
 - Ensure Tugboat can comment on pull requests [instructions](https://docs.tugboatqa.com/building-a-preview/share-a-preview/auto-share-url/)
+
+### Authenticate ACF Pro in the Tugboat Preview Environment
+
+If using ACF Pro, you must add an environment variable to authenticate it. On our local and server environments, we authenticate ACF via an `auth.json` file. We can't create files within the Tugboat preview, and this file is omitted from the repo for security reasons.
+
+To give the Tugboat preview the ability to install ACF Pro, create an environment variable `COMPOSER_AUTH` in the repository settings with the following value (in json format):
+```json
+{"http-basic": {"connect.advancedcustomfields.com": {"username": "your_ACF_license_here","password": "https://subdomain.example.com"}}}
+```
+Background:
+
+- [Details from ACF, correct variable format](https://www.advancedcustomfields.com/resources/installing-acf-pro-with-composer/#build-systems-and-environment-variables)
+- [Composer Auth Docs](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#authentication-using-the-composer-auth-environment-variable)
+- [Composer Auth Config](https://getcomposer.org/doc/06-config.md#http-basic): this example omits the `http-basic` part of the var, which is required. See ACF's example above.
