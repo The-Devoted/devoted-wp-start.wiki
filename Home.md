@@ -41,3 +41,9 @@ The project requires the following plugins via composer.
 - [Rank Math](https://rankmath.com/): SEO tool
 
 To use ACF Pro, you must first purchase a license key.
+
+## Tugboat
+
+- Create the project within Tugboat.
+- In the project settings, create necessary environment variables (see tugboat's config.yml).
+- Copy the project's ssh key and add to the server's authorized_keys.
