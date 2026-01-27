@@ -47,3 +47,4 @@ To use ACF Pro, you must first purchase a license key.
 - Create the project within Tugboat.
 - In the project settings, create necessary environment variables (see tugboat's config.yml).
 - Copy the project's ssh key and add to the server's authorized_keys.
+- Ensure Tugboat can comment on pull requests [instructions](https://docs.tugboatqa.com/building-a-preview/share-a-preview/auto-share-url/)
