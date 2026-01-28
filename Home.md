@@ -6,6 +6,8 @@
 
 These docs are a work in progress.
 
+[Staging Droplet setup guide](https://github.com/The-Devoted/development-checklists/blob/main/guides/create-dev-server.md)
+
 - Env Template [details](https://www.getfishtank.com/insights/best-practices-for-committing-env-files-to-version-control)
 - Use generator for DB password in ^
 
