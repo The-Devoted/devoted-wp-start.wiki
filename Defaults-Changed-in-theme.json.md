@@ -7,7 +7,7 @@ The Devoted theme makes the following changes to `theme.json`'s default configur
 
 ### Enable Appearance Tools
 
-`settings.appearanceTools: true` | [Reference]()
+`settings.appearanceTools: true` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#appearancetools)
 
 **Reasoning**: Provide these edit controls for all themes by default, and disable them on a case-by-case basis. 
 
@@ -17,7 +17,7 @@ The Devoted theme makes the following changes to `theme.json`'s default configur
 
 ### Limit Available Units in Spacing Tools
 
-`settings.spacing.units: [ "rem","vw","vh"]` | [Reference]()
+`settings.spacing.units: [ "rem","vw","vh"]` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
 
 **Reasoning**: Remove absolute units to help editors stay within design guidelines.
 
@@ -28,7 +28,7 @@ The Devoted theme makes the following changes to `theme.json`'s default configur
 
 ### Disable Custom Content Widths in Layout Controls
 
-`settings.layout.allowCustomContentAndWideSize: false` | [Reference]()
+`settings.layout.allowCustomContentAndWideSize: false` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
 
 **Reasoning**: Layout sizes should be enforced by the design. Remove opportunities for editors to break design patterns.
 
@@ -38,7 +38,7 @@ The Devoted theme makes the following changes to `theme.json`'s default configur
 
 ### Remove WordPress Core Patterns
 
-In `functions.php devoted_setup()` add `remove_theme_support( 'core-block-patterns' );` | [Reference]()
+In `functions.php devoted_setup()` add `remove_theme_support( 'core-block-patterns' );` | [Reference](https://developer.wordpress.org/reference/functions/remove_theme_support/) | [Features that can be removed](https://developer.wordpress.org/reference/functions/add_theme_support/)
 
 **Reasoning**: Prevent editors from departing from design.
 
