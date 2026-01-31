@@ -66,3 +66,15 @@ Background:
 - [Details from ACF, correct variable format](https://www.advancedcustomfields.com/resources/installing-acf-pro-with-composer/#build-systems-and-environment-variables)
 - [Composer Auth Docs](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#authentication-using-the-composer-auth-environment-variable)
 - [Composer Auth Config](https://getcomposer.org/doc/06-config.md#http-basic): this example omits the `http-basic` part of the var, which is required. See ACF's example above.
+
+### Tugboat Preview Actions
+
+<img width="995" height="375" alt="Screenshot 2026-01-31 at 5 45 56 PM" src="https://github.com/user-attachments/assets/7eacb991-59c7-4432-9ebc-7a7f7da889d7" />
+
+Items in each preview's `Actions` menu sound very similar and are easy to confuse. [Details in Tugboat docs](https://docs.tugboatqa.com/building-a-preview/preview-deep-dive/how-previews-work/#the-build-process-explained)
+
+| Item | Action |
+|---|---|
+| Rebuild | Tears down the entire environment and rebuilds from scratch. Use after making changes to the project's Tugboat config. |
+| Refresh | Pulls new changes from the repo/branch. Typically this happens whenever updates are pushed, but if you're pushing changes and not seeing them reflected in the preview, try refreshing. |
+| Reset | Dumps any changes made within the preview. A quick way to toss out any database changes or updates made within the preview itself, and return it to its clean, just-built state. |
