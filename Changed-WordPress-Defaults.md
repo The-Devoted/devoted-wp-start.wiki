@@ -1,4 +1,4 @@
-The Devoted theme makes the following changes to `theme.json`'s default configuration:
+The Devoted theme makes the following changes to `theme.json`'s and/or WordPress's default configuration:
 
 - [Enable Appearance Tools](#enable-appearance-tools)
 - [Limit Available Units in Spacing Tools](#limit-available-units-in-spacing-tools)
