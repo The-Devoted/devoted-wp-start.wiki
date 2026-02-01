@@ -2,8 +2,10 @@ The Devoted theme makes the following changes to `theme.json`'s and/or WordPress
 
 - [Enable Appearance Tools](#enable-appearance-tools)
 - [Limit Available Units in Spacing Tools](#limit-available-units-in-spacing-tools)
+- [Disable Custom Spacing Values in Dimensions](#disable-custom-spacing-values-in-dimensions)
 - [Disable Custom Content Widths in Layout Controls](#disable-custom-content-widths-in-layout-controls)
 - [Remove WordPress Core Patterns](#remove-wordpress-core-patterns)
+- [Remove the Spacer Block](#remove-the-spacer-block)
 
 ### Enable Appearance Tools
 
@@ -25,6 +27,15 @@ The Devoted theme makes the following changes to `theme.json`'s and/or WordPress
 |---|---|
 | <img width="282" height="322" alt="Screenshot 2026-01-29 at 2 30 28 PM" src="https://github.com/user-attachments/assets/a03f1443-df5e-4b19-9832-dc61ad3023f6" /> | <img width="289" height="194" alt="Screenshot 2026-01-29 at 2 31 03 PM" src="https://github.com/user-attachments/assets/87fd7b1f-d19f-4a5e-a428-03b289953dd4" /> |
 
+### Disable Custom Spacing Values in Dimensions
+
+`settings.spacing. customSpacingSize: false` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
+
+**Reasoning**: Help editors stay within predefined design guidelines. Should this be re-enabled, [Limit Available Units in Spacing Tools](#limit-available-units-in-spacing-tools) provides additional guardrails.
+
+| Default | Devoted Theme |
+|---|---|
+| <img width="263" height="161" alt="Screenshot 2026-01-31 at 10 10 32 PM" src="https://github.com/user-attachments/assets/a55b11f9-7e71-4523-a00c-880535329bcd" /> | <img width="262" height="156" alt="Screenshot 2026-01-31 at 10 11 23 PM" src="https://github.com/user-attachments/assets/70df82b0-4a61-47d3-8e05-242d25305ba9" /> |
 
 ### Disable Custom Content Widths in Layout Controls
 
@@ -45,3 +56,13 @@ In `functions.php devoted_setup()` add `remove_theme_support( 'core-block-patter
 | Default | Devoted Theme |
 |---|---|
 | <img width="644" height="711" alt="Screenshot 2026-01-29 at 2 35 24 PM" src="https://github.com/user-attachments/assets/db4625ad-f442-43e3-b7dd-500e2d25c95c" /> | <img width="379" height="281" alt="Screenshot 2026-01-29 at 2 37 10 PM" src="https://github.com/user-attachments/assets/36f7dd67-3c15-4284-bb2f-5c0a56087faf" /> |
+
+## Remove the Spacer Block
+
+Via `devoted_disallow_blocks` in `functions.php`
+
+**Reasoning**: Prevent non-semantic html, encourage editors to use appropriate spacing tools (margin/padding) that respect the defined design settings. Less likely for users to break design across viewports.
+
+| Default | Devoted Theme |
+|---|---|
+| <img width="724" height="862" alt="Screenshot 2026-01-31 at 9 37 51 PM" src="https://github.com/user-attachments/assets/b5cc7683-6f41-49c4-8120-639d02702368" /> | <img width="327" height="510" alt="Screenshot 2026-01-31 at 9 57 16 PM" src="https://github.com/user-attachments/assets/c49425f3-9434-4b5a-837c-e8703d87a00a" /> |
