@@ -4,6 +4,7 @@ The Devoted theme makes the following changes to `theme.json`'s and/or WordPress
 - [Limit Available Units in Spacing Tools](#limit-available-units-in-spacing-tools)
 - [Disable Custom Spacing Values in Dimensions](#disable-custom-spacing-values-in-dimensions)
 - [Disable Custom Content Widths in Layout Controls](#disable-custom-content-widths-in-layout-controls)
+- [Disable Custom Gradients and Duotones](#disable-custom-gradients-and-duotones)
 - [Remove WordPress Core Patterns](#remove-wordpress-core-patterns)
 - [Remove the Spacer Block](#remove-the-spacer-block)
 
@@ -46,6 +47,18 @@ The Devoted theme makes the following changes to `theme.json`'s and/or WordPress
 | Default | Devoted Theme |
 |---|---|
 | <img width="274" height="411" alt="Screenshot 2026-01-29 at 2 34 08 PM" src="https://github.com/user-attachments/assets/075e7983-3b17-4543-94f1-81837438f701" /> | <img width="379" height="281" alt="Screenshot 2026-01-29 at 2 37 10 PM" src="https://github.com/user-attachments/assets/d3947921-1dc6-4435-b072-0480e6a52cbe" /> |
+
+### Disable Custom Gradients and Duotones
+
+`settings.whatever: false` | [Reference]()
+
+`settings.whatever: false` | [Reference]()
+
+**Reasoning**: Help editors stay within predefined design guidelines.
+
+| Default Gradient | Devoted Theme Gradient | Default Duotones | Devoted Theme Duotones
+|---|---|---|---|
+| TK | <img width="256" height="138" alt="Screenshot 2026-02-01 at 6 24 14 PM" src="https://github.com/user-attachments/assets/e913f0ff-7f6a-4879-83fb-c2d4db901bda" /> | TK | <img width="254" height="211" alt="Screenshot 2026-02-01 at 6 33 39 PM copy" src="https://github.com/user-attachments/assets/fe2b445f-961c-4a27-8dec-82fc331d71cc" /> |
 
 ### Remove WordPress Core Patterns
 
