@@ -58,7 +58,7 @@ The Devoted theme makes the following changes to `theme.json`'s and/or WordPress
 
 | Default Gradient | Devoted Theme Gradient | Default Duotones | Devoted Theme Duotones
 |---|---|---|---|
-| TK | <img width="256" height="138" alt="Screenshot 2026-02-01 at 6 24 14 PM" src="https://github.com/user-attachments/assets/e913f0ff-7f6a-4879-83fb-c2d4db901bda" /> | TK | <img width="254" height="211" alt="Screenshot 2026-02-01 at 6 33 39 PM copy" src="https://github.com/user-attachments/assets/fe2b445f-961c-4a27-8dec-82fc331d71cc" /> |
+| TK | <img width="256" height="138" alt="Screenshot 2026-02-01 at 6 24 14 PM" src="https://github.com/user-attachments/assets/e913f0ff-7f6a-4879-83fb-c2d4db901bda" /> | <img width="410" height="575" alt="Screenshot 2026-02-01 at 7 02 22 PM" src="https://github.com/user-attachments/assets/7fe3afc9-4feb-47a9-8e10-1061e3a5e63c" /> | <img width="254" height="211" alt="Screenshot 2026-02-01 at 6 33 39 PM copy" src="https://github.com/user-attachments/assets/fe2b445f-961c-4a27-8dec-82fc331d71cc" /> |
 
 ### Remove WordPress Core Patterns
 
