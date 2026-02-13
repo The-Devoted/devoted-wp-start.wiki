@@ -1,15 +1,23 @@
 ![Logo on Textured 600](https://github.com/user-attachments/assets/447ae2fa-3b73-4c60-9528-98bf221c47da)
 
-### Starting a new Devoted WordPress project?
+# Start here 👋 when starting a new Devoted WordPress project
 
-# Start here 👋 
+_These docs are a work in progress._
 
-These docs are a work in progress.
+## Getting Started
 
-[Staging Droplet setup guide](https://github.com/The-Devoted/development-checklists/blob/main/guides/create-dev-server.md)
+Clone this starter kit to begin a new WordPress project.
 
-- Env Template [details](https://www.getfishtank.com/insights/best-practices-for-committing-env-files-to-version-control)
-- Use generator for DB password in ^
+If you need to create a hosting environment for your project, use the [Staging Droplet setup guide](https://github.com/The-Devoted/development-checklists/blob/main/guides/create-dev-server.md).
+
+### Environment Variables
+
+[Background: Best Practices Around Committing .env Files to Version Control](https://www.getfishtank.com/insights/best-practices-for-committing-env-files-to-version-control)
+
+- You can use the Env Template `.env.template` to create a `.env` file for your project.
+- The `.env` file is ignored in `gitignore`, as it should not be committed to version control.
+- You may need to recreate `.env` on hosting or staging environments.
+- Use a generator to create a secure database password for your project.
 
 ## WP Admin / DB settings for startup
 
