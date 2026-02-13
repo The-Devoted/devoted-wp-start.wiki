@@ -9,12 +9,12 @@ This starter kit contains the following templates:
 #### For Displaying Posts & Pages
 
 - Single Post
-- Single Post No Sidebar
+- Single Post - No Sidebar
 - Single Page
-- Single Page No Sidebar
-- Landing / Full Width
-- No Title
-- Blank
+- Single Page - No Sidebar
+- Landing Page
+- Landing Page - No Title
+- Landing Page - Blank
 
 #### Search & Wayfinding
 
