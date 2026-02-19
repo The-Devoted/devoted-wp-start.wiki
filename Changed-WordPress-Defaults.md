@@ -1,13 +1,19 @@
 The Devoted theme makes the following changes to `theme.json`'s and/or WordPress's default configuration:
 
+## Block Editor Settings
+
 - [Enable Appearance Tools](#enable-appearance-tools)
 - [Limit Available Units in Spacing Tools](#limit-available-units-in-spacing-tools)
 - [Disable Custom Spacing Values in Dimensions](#disable-custom-spacing-values-in-dimensions)
 - [Disable Custom Content Widths in Layout Controls](#disable-custom-content-widths-in-layout-controls)
 - [Disable Custom Gradients and Duotones](#disable-custom-gradients-and-duotones)
+
+## Blocks & Patterns
+
 - [Remove WordPress Core Patterns](#remove-wordpress-core-patterns)
 - [Remove the Spacer Block](#remove-the-spacer-block)
 
+# Block Editor Settings
 
 ## Enable Appearance Tools
 
@@ -25,21 +31,23 @@ For sites in development, we reason that it is better to expose all the settings
 |---|---|
 | <img width="274" height="557" alt="Screenshot 2026-01-29 at 2 26 56 PM" src="https://github.com/user-attachments/assets/6d2142ee-ad40-4a51-b62f-23745aef3828" /> | <img width="305" height="776" alt="Screenshot 2026-01-29 at 2 39 26 PM" src="https://github.com/user-attachments/assets/77e2775c-9bb1-4a74-8d8d-3f4ced5666f5" /> |
 
-----
+## Limit Available Units in Spacing Tools
 
-### Limit Available Units in Spacing Tools
+| File | Value | Reference |
+|---|---|---|
+| `theme.json` | `settings.spacing.units: [ "rem","vw","vh"]` | [theme.json Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing) |
 
-`settings.spacing.units: [ "rem","vw","vh"]` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
+#### Why Limit Units? 
 
-**Reasoning**: Remove absolute units to help editors stay within design guidelines.
+Remove absolute units to help editors stay within design guidelines.
+
+#### Screenshots
 
 | Default | Devoted Theme |
 |---|---|
 | <img width="282" height="322" alt="Screenshot 2026-01-29 at 2 30 28 PM" src="https://github.com/user-attachments/assets/a03f1443-df5e-4b19-9832-dc61ad3023f6" /> | <img width="289" height="194" alt="Screenshot 2026-01-29 at 2 31 03 PM" src="https://github.com/user-attachments/assets/87fd7b1f-d19f-4a5e-a428-03b289953dd4" /> |
 
----
-
-### Disable Custom Spacing Values in Dimensions
+## Disable Custom Spacing Values in Dimensions
 
 `settings.spacing. customSpacingSize: false` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
 
