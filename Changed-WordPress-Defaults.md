@@ -8,11 +8,18 @@ The Devoted theme makes the following changes to `theme.json`'s and/or WordPress
 - [Remove WordPress Core Patterns](#remove-wordpress-core-patterns)
 - [Remove the Spacer Block](#remove-the-spacer-block)
 
-### Enable Appearance Tools
 
-`settings.appearanceTools: true` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#appearancetools)
+## Enable Appearance Tools
 
-**Reasoning**: Provide these edit controls for all themes by default, and disable them on a case-by-case basis. 
+| File | Value | Reference |
+|---|---|---|
+| `theme.json` | `settings.appearanceTools: true` | [theme.json Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#appearancetools) |
+
+#### Why Enable Appearance Tools?
+
+For sites in development, we reason that it is better to expose all the settings by default. Should they not be needed by the site utilizing the starter kit, they can be disabled entirely or turned off on a case-by-case basis to best fit the sites's editor's needs. Especially since Appearance Tools enables so many tools that editors may expect to see in the block editor. If your site doesn't need these tools, or if these tools would provide editors too much design control, turn them off. You can also turn off each individual tool. For example, enable Appearance Tools, but disable the ability to set sticky position on elements.
+
+#### Screenshots
 
 | Default | Devoted Theme |
 |---|---|
