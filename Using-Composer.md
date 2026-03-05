@@ -111,6 +111,8 @@ Inside the container shell, require plugins with `composer require`:
 
 TKTTKTKT
 
+https://www.advancedcustomfields.com/resources/installing-acf-pro-with-composer/
+
 ### Configuring Tugboat
 
 TKTKTTKKT
