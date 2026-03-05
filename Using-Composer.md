@@ -11,7 +11,7 @@ build:
     wpimage: ${DOCKER_WORDPRESS_IMAGE}
 ```
 
-Then create the context file `/wordpress/DOCKERFILE`, add the following after getting the baes image:
+Then create the context file `/wordpress/DOCKERFILE`, add the following after getting the base image:
 
 ```yml
 # Install Composer from Docker image and update it.
