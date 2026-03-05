@@ -93,6 +93,8 @@ Ensure the `plugins/` directory is in `.gitignore`.
 
 ### Require Plugins
 
+Remember to require packages **via the command line**, not by adding them in `composer.json` manually.
+
 Inside the container shell, require plugins with `composer require`:
 
 `composer require "wpackagist-plugin/name-of-plugin:*"`
