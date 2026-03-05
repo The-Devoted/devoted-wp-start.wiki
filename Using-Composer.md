@@ -6,9 +6,9 @@ In `docker-compose.yml` build:
 
 ```yml
 build:
-      context: wordpress
-      args:
-            wpimage: ${DOCKER_WORDPRESS_IMAGE}
+  context: wordpress
+  args:
+    wpimage: ${DOCKER_WORDPRESS_IMAGE}
 ```
 
 Then create the context file `/wordpress/DOCKERFILE`, add the following after getting the baes image:
@@ -53,8 +53,8 @@ Create a bind mount for `composer.json`. In `docker-compose.yml` add this item u
 
 ```yml
 - type: bind
-        source: ./composer.json
-        target: /var/www/html/composer.json
+  source: ./composer.json
+  target: /var/www/html/composer.json
 ```
 
 ### Composer Install within the WordPress Docker Container
@@ -69,3 +69,22 @@ Once in the container shell, run:
 
 This will load the package repository and create a `composer.lock` file.
 
+### Optional: configure where composer installs packages
+
+Add at the top level of `composer.json`:
+
+```json
+"extra": {
+  "installer-paths": {
+    "wp-content/plugins/{$name}": [
+      "type:wordpress-plugin"
+    ],
+    "wp-content/themes/{$name}": [
+      "type:wordpress-theme"
+    ],
+    "wp-content/mu-plugins/{$name}": [
+      "type:wordpress-muplugin"
+    ]
+  }
+}
+```
