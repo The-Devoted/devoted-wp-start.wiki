@@ -88,3 +88,13 @@ Add at the top level of `composer.json`:
   }
 }
 ```
+
+Ensure the `plugins/` directory is in `.gitignore`.
+
+### Require Plugins
+
+Inside the container shell, require plugins with `composer require`:
+
+`composer require wpackagist-plugin/name-of-plugin`
+
+
