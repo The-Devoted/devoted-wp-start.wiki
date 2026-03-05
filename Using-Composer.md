@@ -19,7 +19,45 @@ COPY --from=composer/composer:latest-bin /composer /usr/bin/composer
 RUN composer self-update
 ```
 
-### Init Composer within the WordPress Docker Container
+Create a `composer.json` file at the project root, with the following starter config:
+
+- Name: name of the project, ie `the-devoted/project-name`
+- Description: write a brief description of your project
+- Author: your name or omit
+- Minimum Stability: stable (or whatever your project requires)
+- Package Type: choose one that fits your project from library, project, metapackage, or composer-plugin
+- License: match the project's license, use [SPDX License List](https://spdx.org/licenses/) for codes
+- Composer access to the WPackagist repository
+
+```json
+{
+    "name": "the-devoted/project_name",
+    "description": "A short description of your project",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Your Name"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {},
+    "repositories": [{
+        "name": "wppackagist",
+        "type": "composer",
+        "url": "https://wpackagist.org"
+    }]
+}
+```
+Create a bind mount for `composer.json`. In `docker-compose.yml` add this item under `volumes`:
+
+```yml
+- type: bind
+        source: ./composer.json
+        target: /var/www/html/composer.json
+```
+
+### Composer Install within the WordPress Docker Container
 
 Once the container is running, open a shell into it:
 
@@ -27,15 +65,7 @@ Once the container is running, open a shell into it:
 
 Once in the container shell, run:
 
-`composer init`
+`composer install`
 
-Follow the prompts:
-
-- Name the project, ie `the-devoted/project-name`
-- Description (write a brief description of your project
-- Author: your name or skip
-- Minimum Stability: stable (or whatever your project requires)
-- Package Type: choose one that fits your project
-- License: match the project's license, use [SPDX License List](https://spdx.org/licenses/) for codes
-- Skip interactive setup of all dependencies and PSR-4 autoload mapping
+This will load the package repository and create a `composer.lock` file.
 
