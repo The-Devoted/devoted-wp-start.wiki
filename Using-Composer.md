@@ -97,4 +97,11 @@ Inside the container shell, require plugins with `composer require`:
 
 `composer require wpackagist-plugin/name-of-plugin`
 
+### Requiring ACF Pro
+
+TKTTKTKT
+
+### Configuring Tugboat
+
+TKTKTTKKT
 
