@@ -95,7 +95,9 @@ Ensure the `plugins/` directory is in `.gitignore`.
 
 Inside the container shell, require plugins with `composer require`:
 
-`composer require wpackagist-plugin/name-of-plugin`
+`composer require "wpackagist-plugin/name-of-plugin:*"`
+
+`:*` pulls the latest version.
 
 ### Requiring ACF Pro
 
