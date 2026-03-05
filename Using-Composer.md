@@ -1,6 +1,6 @@
 TODO: Add more details to this later. For now, roughly documenting the steps while implementing on MDH.
 
-# Prepare Docker for Composer
+### Prepare Docker for Composer
 
 In `docker-compose.yml` build:
 
@@ -19,7 +19,7 @@ COPY --from=composer/composer:latest-bin /composer /usr/bin/composer
 RUN composer self-update
 ```
 
-# Init Composer within the WordPress Docker Container
+### Init Composer within the WordPress Docker Container
 
 Once the container is running, open a shell into it:
 
