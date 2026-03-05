@@ -99,6 +99,14 @@ Inside the container shell, require plugins with `composer require`:
 
 `:*` pulls the latest version.
 
+### When to run composer install
+
+(change this headline later)
+
+- when requiring new things
+- on deploy actions
+- tktkt others and verify above
+
 ### Requiring ACF Pro
 
 TKTTKTKT
@@ -106,4 +114,5 @@ TKTTKTKT
 ### Configuring Tugboat
 
 TKTKTTKKT
+
 
