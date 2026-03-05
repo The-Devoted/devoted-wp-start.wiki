@@ -1,5 +1,7 @@
 TODO: Add more details to this later. For now, roughly documenting the steps while implementing on MDH.
 
+- add a note about how some of these file changes are already in the starter kit.
+
 ### Prepare Docker for Composer
 
 In `docker-compose.yml` build:
