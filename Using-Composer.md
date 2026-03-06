@@ -119,6 +119,20 @@ https://www.advancedcustomfields.com/resources/installing-acf-pro-with-composer/
 
 ### Configuring Tugboat
 
-TKTKTTKKT
+Add Composer to Tugboat Config `.tugboat/config.yml` in the `update` step between defining the site's docroot and including our custom WP config:
 
+```yml
+update:
+
+  # define docroot
+
+  #  If you rarely modify your composer.json file, this line can be moved
+  #  to the `init` phase to speed up refreshes and rebuilds that use base
+  # previews.
+  composer update --optimize-autoloader
+  composer install --optimize-autoloader
+
+  # include WP config
+```
+During development while many plugins are being added, it is likely wise to keep composer in the update step. Once development progresses and plugin installations have stabilized, `composer update` can be moved to the `init` phase (as explained in Tugboat's template comments).
 
