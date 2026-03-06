@@ -136,3 +136,19 @@ update:
 ```
 During development while many plugins are being added, it is likely wise to keep composer in the update step. Once development progresses and plugin installations have stabilized, `composer update` can be moved to the `init` phase (as explained in Tugboat's template comments).
 
+#### Authenticate ACF Pro in the Tugboat Environment
+
+To allow Tugboat to authenticate the ACF Pro plugin, add a `COMPOSER_AUTH` environment variable to the repository:
+
+1. Go to Tugboat Dashboard
+1. Open the repository for your project
+1. Open `Repository Settings`
+1. Scroll to `Environment Variables`, click `add`
+1. Configure the name and value as shown below:
+
+| Name | Value |
+|---|---|
+| `COMPOSER_AUTH` | `{"http-basic": {"connect.advancedcustomfields.com": {"username": "your_api_key","password": "your_full_site_url"}}}` |
+
+<img width="607" height="739" alt="Screenshot 2026-03-06 at 9 47 10 AM" src="https://github.com/user-attachments/assets/0fcfe621-f4bc-4a3c-986a-e40f59937288" />
+
