@@ -113,9 +113,11 @@ Inside the container shell, require plugins with `composer require`:
 
 ### Requiring ACF Pro
 
-TKTTKTKT
-
 https://www.advancedcustomfields.com/resources/installing-acf-pro-with-composer/
+
+1. Ensure `auth.json` is added to `.gitignore`
+1. Ensure `auth.json` is created manually on development environments
+1. The first time you run `composer install` on a remote, you may need to use the interactive container shell to authenticate ACF when running `composer install`: `docker exec -it wordpress sh`
 
 ### Configuring Tugboat
 
@@ -152,3 +154,8 @@ To allow Tugboat to authenticate the ACF Pro plugin, add a `COMPOSER_AUTH` envir
 
 <img width="607" height="739" alt="Screenshot 2026-03-06 at 9 47 10 AM" src="https://github.com/user-attachments/assets/0fcfe621-f4bc-4a3c-986a-e40f59937288" />
 
+### Add to Deploy Actions
+
+After pulling the latest copy of the repo & restarting Docker, your build step should execute:
+
+`docker exec wordpress composer update`
