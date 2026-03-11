@@ -1,6 +1,6 @@
 TODO: Add more details to this later. For now, roughly documenting the steps while implementing on MDH.
 
-- add a note about how some of these file changes are already in the starter kit.
+- add a note about how some of these file changes are already in the starter kit. When cloning the project remember to update the project's meta info in `composer.json`.
 
 ### Prepare Docker for Composer
 
