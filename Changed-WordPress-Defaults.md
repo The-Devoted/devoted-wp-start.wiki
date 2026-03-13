@@ -19,7 +19,7 @@ The Devoted theme makes the following changes to `theme.json`'s and/or WordPress
 
 | File | Value | Reference |
 |---|---|---|
-| `theme.json` | `settings.appearanceTools: true` | [theme.json Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#appearancetools) |
+| `theme.json` | `settings.appearanceTools: true` | [theme.json Settings](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#appearancetools) |
 
 #### Why Enable Appearance Tools?
 
@@ -35,7 +35,7 @@ For sites in development, we reason that it is better to expose all the settings
 
 | File | Value | Reference |
 |---|---|---|
-| `theme.json` | `settings.spacing.units: [ "rem","vw","vh"]` | [theme.json Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing) |
+| `theme.json` | `settings.spacing.units: [ "rem","vw","vh"]` | [theme.json Settings: Spacing](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing) |
 
 #### Why Limit Units? 
 
@@ -49,7 +49,9 @@ We've removed absolute units from the spacing tools for two reasons. First, to h
 
 ### Disable Custom Spacing Values in Dimensions
 
-`settings.spacing. customSpacingSize: false` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
+| File | Value | Reference |
+|---|---|---|
+| `theme.json` | `settings.spacing. customSpacingSize: false` | [theme.json Settings: Spacing](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing) |
 
 #### Why Disable Custom Spacing Values?
 
@@ -65,7 +67,9 @@ Should this be re-enabled, [Limit Available Units in Spacing Tools](#limit-avail
 
 ### Disable Custom Content Widths in Layout Controls
 
-`settings.layout.allowCustomContentAndWideSize: false` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
+| File | Value | Reference |
+|---|---|---|
+| `theme.json` | `settings.layout.allowCustomContentAndWideSize: false` | [theme.json Settings: Spacing](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing) |
 
 #### Why Disable Custom Content Widths?
 
@@ -79,9 +83,10 @@ Overall page width layout sizes should be defined by the design and enforced by 
 
 ### Disable Custom Gradients and Duotones
 
-`settings.whatever: false` | [Reference]()
-
-`settings.whatever: false` | [Reference]()
+| File | Value | Reference |
+|---|---|---|
+| `theme.json` | `settings.color.customGradient: false` | `theme.json Settings: Color` |
+| `theme.json` | `settings.color.customDuotone: false` | `theme.json Settings: Color` |
 
 #### Why Disable Custom Gradients and Duotones?
 
@@ -97,7 +102,9 @@ In order to prevent editors from straying too far from design guidelines, we dis
 
 ### Remove WordPress Core Patterns
 
-In `functions.php devoted_setup()` add `remove_theme_support( 'core-block-patterns' );` | [Reference](https://developer.wordpress.org/reference/functions/remove_theme_support/) | [Features that can be removed](https://developer.wordpress.org/reference/functions/add_theme_support/)
+| File | Function | Value | Reference |
+|---|---|---|---|
+| `functions.php` | `devoted_setup()` | remove_theme_support( 'core-block-patterns' ) | [remove_theme_support()](https://developer.wordpress.org/reference/functions/remove_theme_support/)<br />[List of features that can be removed](https://developer.wordpress.org/reference/functions/add_theme_support/) |
 
 #### Why Remove WordPress Core Patterns?
 
@@ -111,7 +118,9 @@ The WordPress core patterns contain predefined styles, layouts, and typography. 
 
 ### Remove the Spacer Block
 
-Via `devoted_disallow_blocks` in `functions.php`
+| File | Function | What it Does | Hook |
+|---|---|---|---|
+| `functions.php` | `devoted_disallow_blocks()` | Filters allowed blocks by a list of function-defined disallowed blocks | [allowed_block_types_all](https://developer.wordpress.org/reference/hooks/allowed_block_types_all/) |
 
 #### Why Remove the Spacer Block
 
