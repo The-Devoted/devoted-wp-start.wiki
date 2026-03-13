@@ -39,7 +39,7 @@ For sites in development, we reason that it is better to expose all the settings
 
 #### Why Limit Units? 
 
-Remove absolute units to help editors stay within design guidelines.
+We've removed absolute units from the spacing tools for two reasons. First, to help editors more easily stay within design guidelines. Second, to ensure responsive behavior is preserved. In most cases, editors should not need to edit units at all: most controls should have preset steps (small, medium, large, etc). For cases where editors do need to enter an exact spacing value, we remove their ability to enter absolute units and break responsive layouts.
 
 #### Screenshots
 
@@ -51,7 +51,11 @@ Remove absolute units to help editors stay within design guidelines.
 
 `settings.spacing. customSpacingSize: false` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
 
-**Reasoning**: Help editors stay within predefined design guidelines. Should this be re-enabled, [Limit Available Units in Spacing Tools](#limit-available-units-in-spacing-tools) provides additional guardrails.
+#### Why Disable Custom Spacing Values?
+
+Each site's design system will define a spacing scale. Those values should be defined in `theme.json` for editors to use in spacing tools. Typically we use "tee shirt sizing" naming conventions for values (small, medium, large, extra large, etc). This helps editors stay within the predefined design guidelines.
+
+Should this be re-enabled, [Limit Available Units in Spacing Tools](#limit-available-units-in-spacing-tools) provides additional guardrails.
 
 | Default | Devoted Theme |
 |---|---|
@@ -63,7 +67,9 @@ Remove absolute units to help editors stay within design guidelines.
 
 `settings.layout.allowCustomContentAndWideSize: false` | [Reference](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/#spacing)
 
-**Reasoning**: Layout sizes should be enforced by the design. Remove opportunities for editors to break design patterns.
+#### Why Disable Custom Content Widths?
+
+Overall page width layout sizes should be defined by the design and enforced by the theme. Where possible, we want to remove opportunities for editors to break design patterns.
 
 | Default | Devoted Theme |
 |---|---|
