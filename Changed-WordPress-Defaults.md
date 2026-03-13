@@ -69,7 +69,7 @@ Should this be re-enabled, [Limit Available Units in Spacing Tools](#limit-avail
 
 #### Why Disable Custom Content Widths?
 
-Overall page width layout sizes should be defined by the design and enforced by the theme. Where possible, we want to remove opportunities for editors to break design patterns.
+Overall page width layout sizes should be defined by the design and enforced by the theme. Where possible, we want to remove opportunities for editors to break design patterns. The content width and wide width should be configured in `theme.json`. Any custom width layouts needed beyond those should be defined and controlled in blocks/patterns.
 
 | Default | Devoted Theme |
 |---|---|
@@ -83,7 +83,9 @@ Overall page width layout sizes should be defined by the design and enforced by 
 
 `settings.whatever: false` | [Reference]()
 
-**Reasoning**: Help editors stay within predefined design guidelines.
+#### Why Disable Custom Gradients and Duotones?
+
+In order to prevent editors from straying too far from design guidelines, we disable custom gradients and duotones and allow only use of theme-defined swatches. As you evaluate your site's selected design, verify that gradients and duotones are needed. If the design doesn't contain gradients or duotones, they should be disabled entirely.
 
 | Default Gradient | Devoted Theme Gradient | Default Duotones | Devoted Theme Duotones
 |---|---|---|---|
@@ -91,11 +93,15 @@ Overall page width layout sizes should be defined by the design and enforced by 
 
 ---
 
+## Blocks & Patterns
+
 ### Remove WordPress Core Patterns
 
 In `functions.php devoted_setup()` add `remove_theme_support( 'core-block-patterns' );` | [Reference](https://developer.wordpress.org/reference/functions/remove_theme_support/) | [Features that can be removed](https://developer.wordpress.org/reference/functions/add_theme_support/)
 
-**Reasoning**: Prevent editors from departing from design.
+#### Why Remove WordPress Core Patterns?
+
+The WordPress core patterns contain predefined styles, layouts, and typography. While helpful in site-building within the editor from scratch, these patterns will conflict with theme-defined patterns specifically designed for each site's needs. All patterns should be defined by the theme, ensuring editors stay within design guidelines.
 
 | Default | Devoted Theme |
 |---|---|
@@ -107,7 +113,9 @@ In `functions.php devoted_setup()` add `remove_theme_support( 'core-block-patter
 
 Via `devoted_disallow_blocks` in `functions.php`
 
-**Reasoning**: Prevent non-semantic html, encourage editors to use appropriate spacing tools (margin/padding) that respect the defined design settings. Less likely for users to break design across viewports.
+#### Why Remove the Spacer Block
+
+Removing the spacer block forces editors to use the appropriate spacing tools (margin/padding) which respect pre-defined spacing settings in `theme.json`. The spacer block is not as easily scaled for responsive behavior like the spacing vars, making it likely that editors will create content that isn't responsive (or less responsive than it should be). Also, the spacer block generates non-semantic HTML (an empty div).
 
 | Default | Devoted Theme |
 |---|---|
