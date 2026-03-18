@@ -21,7 +21,7 @@ _These docs are a work in progress._
   - `.env`, see [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
     - **Use a password generator to create a secure database password for your project.**
   - `auth.json` if using paid plugins such as ACF Pro, see [Using Composer](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Composer)
-- Start the development environment, see [Startup with Docker]() below.
+- Start the development environment: `docker compose up -d`
 - Navigate to the site in a browser and complete the WP install process.
 - Once the site is up and running, make the following settings changes:
   - Change Permalinks to Post Name.
