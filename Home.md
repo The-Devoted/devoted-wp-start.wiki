@@ -1,14 +1,31 @@
 ![Logo on Textured 600](https://github.com/user-attachments/assets/447ae2fa-3b73-4c60-9528-98bf221c47da)
 
-# Start here 👋 when starting a new Devoted WordPress project
+# WordPress Starter Kit
+
+Start here 👋 when developing a new Devoted WordPress project.
 
 _These docs are a work in progress._
 
-## Getting Started
+## Quick Start guide
 
-Clone this starter kit to begin a new WordPress project.
+- Clone this starter kit to begin a new WordPress project.
+- If you need to create a hosting environment for your project, use the [Staging Droplet setup guide](https://github.com/The-Devoted/development-checklists/blob/main/guides/create-dev-server.md).
+- See [Development Checklists and Guides](https://github.com/The-Devoted/development-checklists) for general website project kickoff tasks. Import tasks to your project as needed.
+- Replace boilerplate values with those relevant to your project in:
+  - `.env.template` (you'll use this to create `.env`) in the next step.
+  - `docker-compose.yml` (although most values here come from `.env`).
+  - `wordpress/DOCKERFILE` if you want to change software versions or keep starter themes.
+  - `composer.json`
+  - `wp-content/themes/devoted/style.css`
+- Create local files not stored in the repository:
+  - `.env`, see [Environment Variables]()
+  - `auth.json` if using paid plugins such as ACF Pro, see [Using Composer]()
+- Start the development environment, see [Startup with Docker]() below.
+- Navigate to the site in a browser and complete the WP install process.
+- Once the site is up and running, make the following settings changes:
+  - Change Permalinks to Post Name.
+  - Disallow comments (unless your site will use them, of course).
 
-If you need to create a hosting environment for your project, use the [Staging Droplet setup guide](https://github.com/The-Devoted/development-checklists/blob/main/guides/create-dev-server.md).
 
 ### Environment Variables
 
@@ -18,11 +35,6 @@ If you need to create a hosting environment for your project, use the [Staging D
 - The `.env` file is ignored in `gitignore`, as it should not be committed to version control.
 - You may need to recreate `.env` on hosting or staging environments.
 - Use a generator to create a secure database password for your project.
-
-## WP Admin / DB settings for startup
-
-- Change Permalinks to Post Name
-- Disallow comments
 
 ## Adding Plugins
 
