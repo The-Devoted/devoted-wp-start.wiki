@@ -14,11 +14,12 @@ _These docs are a work in progress._
 - Replace boilerplate values with those relevant to your project in:
   - `.env.template` (you'll use this to create `.env`) in the next step.
   - `docker-compose.yml` (although most values here come from `.env`).
-  - `wordpress/DOCKERFILE` if you want to change software versions or keep starter themes.
+  - `wordpress/DOCKERFILE` if you want to keep starter themes.
   - `composer.json`
   - `wp-content/themes/devoted/style.css`
 - Create local files not stored in the repository:
-  - `.env`, see [Environment Variables]()
+  - `.env`, see [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
+    - **Use a password generator to create a secure database password for your project.**
   - `auth.json` if using paid plugins such as ACF Pro, see [Using Composer]()
 - Start the development environment, see [Startup with Docker]() below.
 - Navigate to the site in a browser and complete the WP install process.
@@ -26,15 +27,6 @@ _These docs are a work in progress._
   - Change Permalinks to Post Name.
   - Disallow comments (unless your site will use them, of course).
 
-
-### Environment Variables
-
-[Background: Best Practices Around Committing .env Files to Version Control](https://www.getfishtank.com/insights/best-practices-for-committing-env-files-to-version-control)
-
-- You can use the Env Template `.env.template` to create a `.env` file for your project.
-- The `.env` file is ignored in `gitignore`, as it should not be committed to version control.
-- You may need to recreate `.env` on hosting or staging environments.
-- Use a generator to create a secure database password for your project.
 
 ## Adding Plugins
 
