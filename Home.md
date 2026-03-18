@@ -20,41 +20,12 @@ _These docs are a work in progress._
 - Create local files not stored in the repository:
   - `.env`, see [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
     - **Use a password generator to create a secure database password for your project.**
-  - `auth.json` if using paid plugins such as ACF Pro, see [Using Composer]()
+  - `auth.json` if using paid plugins such as ACF Pro, see [Using Composer](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Composer)
 - Start the development environment, see [Startup with Docker]() below.
 - Navigate to the site in a browser and complete the WP install process.
 - Once the site is up and running, make the following settings changes:
   - Change Permalinks to Post Name.
   - Disallow comments (unless your site will use them, of course).
-
-
-## Adding Plugins
-
-```
-# Plugin
-$ docker exec wordpress composer require wpackagist-plugin/slug_of_plugin
-
-# Theme
-$ docker exec wordpress composer require wpackagist-theme/slug_of_theme
-```
-
-### Composer Auth
-
-An `auth.json` file must be created for plugins that require authorization (for example, ACF Pro). This file is ignored by git since it contains auth keys. It must be recreated on any environment that runs the site.
-
-### Existing Plugins
-
-The project requires the following plugins via composer.
-
-- [ ] Convert this list to a table, separate the docs links.
-
-- [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/)
-- [Smush](https://wordpress.org/plugins/wp-smushit/): Image Compression Tool
-- [Filebird](https://wordpress.org/plugins/filebird/) | [Docs](https://ninjateam.gitbook.io/filebird): Media Library Organizer
-- [Melapress Login Security](https://melapress.com/wordpress-login-security/): allows enforcement of login rules
-- [Rank Math](https://rankmath.com/): SEO tool
-
-To use ACF Pro, you must first purchase a license key.
 
 ## Tugboat
 
