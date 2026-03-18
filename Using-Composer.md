@@ -9,7 +9,7 @@ The project requires the following plugins via composer.
 | Advanced Custom Fields Pro* | Create complex custom fields and custom post types | [Website](https://www.advancedcustomfields.com/pro/) / [Docs](https://www.advancedcustomfields.com/resources/) |
 | Smush | Image Compression Tool | [WP Plugin Directory](https://wordpress.org/plugins/wp-smushit/) / [Support](https://wordpress.org/support/plugin/wp-smushit/) |
 | Filebird | Media Library Organizer | [WP Plugin Directory](https://wordpress.org/plugins/filebird/) / [Docs](https://ninjateam.gitbook.io/filebird) |
-| Melapress Login Security | Allows enforcement of login rules | [Website](https://melapress.com/wordpress-login-security/) |
+| Melapress Login Security | Allows enforcement of login rules | [Website](https://melapress.com/wordpress-login-security/) / [Docs](https://melapress.com/support/kb/category/login-security-plugin/) |
 | Rank Math | SEO Tool | [Website](https://rankmath.com/) |
 
 <i>*To use ACF Pro, you must first purchase a license key and authenticate using `auth.json`.</i>
