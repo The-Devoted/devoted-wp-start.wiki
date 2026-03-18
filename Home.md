@@ -27,3 +27,22 @@ _These docs are a work in progress._
   - Change Permalinks to Post Name.
   - Disallow comments (unless your site will use them, of course).
 - Setup preview builds with Tugboat, if needed. See [Using Tugboat](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Tugboat)
+
+-----
+
+### Environment and Devops Guides
+
+- [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
+- [Using Composer](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Composer)
+- [Using Tugboat](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Tugboat)
+
+### WordPress Development Topics
+
+- [Changed WordPress Defaults](https://github.com/The-Devoted/devoted-wp-start/wiki/Changed-WordPress-Defaults)
+- [Custom Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Custom-Variables)
+
+### Theme Features
+
+- [Templates & Parts](https://github.com/The-Devoted/devoted-wp-start/wiki/Templates-&-Parts)
+- [Navigation](https://github.com/The-Devoted/devoted-wp-start/wiki/Navigation)
+- [Patterns]()
