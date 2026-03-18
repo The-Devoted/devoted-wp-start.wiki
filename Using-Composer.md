@@ -1,6 +1,50 @@
-TODO: Add more details to this later. For now, roughly documenting the steps while implementing on MDH.
+The Starter Kit uses [Composer](https://getcomposer.org/) to manage WordPress plugins and dependencies.
 
-- add a note about how some of these file changes are already in the starter kit. When cloning the project remember to update the project's meta info in `composer.json`.
+## Existing Plugins
+
+The project requires the following plugins via composer.
+
+| Plugin | Purpose | Links |
+|---|---|---|
+| Advanced Custom Fields Pro* | Create complex custom fields and custom post types | [Website](https://www.advancedcustomfields.com/pro/) / [Docs](https://www.advancedcustomfields.com/resources/) |
+| Smush | Image Compression Tool | [WP Plugin Directory](https://wordpress.org/plugins/wp-smushit/) |
+| Filebird | Media Library Organizer | [WP Plugin Directory](https://wordpress.org/plugins/filebird/) / [Docs](https://ninjateam.gitbook.io/filebird) |
+| Melapress Login Security | Allows enforcement of login rules | [Website](https://melapress.com/wordpress-login-security/) / [Docs]() |
+| Rank Math | SEO Tool | [Website](https://rankmath.com/) / [Docs]() |
+
+<i>*To use ACF Pro, you must first purchase a license key and authenticate using `auth.json`.</i>
+
+## Adding Plugins
+
+To require new plugins or themes, use the following commands to interface with Composer within the Docker WordPress container:
+
+```shell
+# Plugin
+$ docker exec wordpress composer require wpackagist-plugin/slug_of_plugin:*
+
+# Theme
+$ docker exec wordpress composer require wpackagist-theme/slug_of_theme:*
+```
+
+The suffix `:*` pulls the latest version.
+
+## Composer Install
+
+You'll need to run `composer install` when making changes or during deployment actions.
+
+To execute this within the Docker container run:
+
+```shell
+$ docker exec wordpress composer install
+```
+
+## Composer Auth `auth.json`
+
+An `auth.json` file must be created for plugins that require authorization (for example, ACF Pro). This file is ignored by git since it contains auth keys. It must be recreated on any environment that runs the site. See [Requiring ACF Pro](#requiring-acf-pro) below.
+
+# Installing Composer from Scratch
+
+The Starter Kit has Composer already installed and ready to use. Should you need to recreate this environment from scratch, use the following steps to install Composer in an existing Docker environment:
 
 ### Prepare Docker for Composer
 
@@ -103,13 +147,15 @@ Inside the container shell, require plugins with `composer require`:
 
 `:*` pulls the latest version.
 
-### When to run composer install
+### Composer Cnstall
 
-(change this headline later)
+Re-run `composer install`:
 
-- when requiring new things
-- on deploy actions
-- tktkt others and verify above
+- When requiring new things
+- After making changes
+- During deploy actions after pulling changes
+
+Remember to execute it within the Docker container: `$ docker exec wordpress composer install`
 
 ### Requiring ACF Pro
 
