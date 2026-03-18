@@ -30,6 +30,8 @@ _These docs are a work in progress._
 
 -----
 
+## Articles by Topic
+
 ### Environment and Devops Guides
 
 - [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
