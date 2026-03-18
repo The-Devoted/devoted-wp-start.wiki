@@ -48,3 +48,7 @@ _These docs are a work in progress._
 - [Templates & Parts](https://github.com/The-Devoted/devoted-wp-start/wiki/Templates-&-Parts)
 - [Navigation](https://github.com/The-Devoted/devoted-wp-start/wiki/Navigation)
 - [Patterns]()
+
+### Documentation, Training, and Handoff
+
+- [Training Topics](https://github.com/The-Devoted/devoted-wp-start/wiki/Training-Topics)
