@@ -11,9 +11,9 @@ The Starter Kit uses `.env` to define the following:
 
 - Name of the Project
 - Docker images to use:
-  - WordPress / PHP / web server, typically selecting an [Official WordPress Image]()
-  - Database software, the starter kit uses [MariaDB]()
-  - Database GUI, the starter kit uses [PHPMyAdmin]()
+  - WordPress / PHP / web server, typically selecting an [Official WordPress Image](https://hub.docker.com/_/wordpress)
+  - Database software, the starter kit uses [MariaDB](https://hub.docker.com/_/mariadb)
+  - Database GUI, the starter kit uses [PHPMyAdmin](https://hub.docker.com/_/phpmyadmin)
 - WordPress Environment Settings:
   - Theme Name
   - Database name and credentials
