@@ -52,3 +52,9 @@ _These docs are a work in progress._
 ### Documentation, Training, and Handoff
 
 - [Training Topics](https://github.com/The-Devoted/devoted-wp-start/wiki/Training-Topics)
+
+----
+
+## CSS Class Prefix
+
+Where possible, the Devoted Theme leverages WordPress's core functionality and native blocks. In cases where this is not possible and custom styles are required, we prefix classes with `.dvo-`. This prefix helps developers identify the source of changes. This prefix is **not** currently used for block variants.
