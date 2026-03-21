@@ -8,6 +8,16 @@ tktk_intro
 - Disabling autoplay for videos
 - _more_to_come_
 
+## Page List & Navigation
+
+Since the secondary/sidebar navigation strategy relies on the Page List being populated with all site pages, it is important to **never edit the page list** within the navigation editor:
+
+<img width="540" height="305" alt="Screenshot 2026-03-21 at 13 35 53" src="https://github.com/user-attachments/assets/502f695b-5398-4395-b506-47e5d6e07db8" />
+
+Always cancel this edit when this dialog appears.
+
+If your site needs a specific, non-autofilled menu, create a new navigation menu.
+
 ## Navigation Accessibility
 
 Ensure navigation items have unique names. WordPress will use the menu's name as the ARIA label. If you duplicate a navigation item, ensure you rename it so it has a unique ARIA label.
