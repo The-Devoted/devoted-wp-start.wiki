@@ -147,7 +147,7 @@ Inside the container shell, require plugins with `composer require`:
 
 `:*` pulls the latest version.
 
-### Composer Cnstall
+### Composer Install
 
 Re-run `composer install`:
 
