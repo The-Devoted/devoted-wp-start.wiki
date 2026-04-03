@@ -37,6 +37,7 @@ _These docs are a work in progress._
 - [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
 - [Using Composer](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Composer)
 - [Using Tugboat](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Tugboat)
+- [Sending Emails with Fluent SMTP](https://github.com/The-Devoted/devoted-wp-start/wiki/Sending-Emails-with-Fluent-SMTP)
 
 ### WordPress Development Topics
 
