@@ -4,15 +4,7 @@ The Starter Kit uses [Composer](https://getcomposer.org/) to manage WordPress pl
 
 The project requires the following plugins via composer.
 
-| Plugin | Purpose | Links |
-|---|---|---|
-| Advanced Custom Fields Pro* | Create complex custom fields and custom post types | [Website](https://www.advancedcustomfields.com/pro/) / [Docs](https://www.advancedcustomfields.com/resources/) |
-| Smush | Image Compression Tool | [WP Plugin Directory](https://wordpress.org/plugins/wp-smushit/) / [Support](https://wordpress.org/support/plugin/wp-smushit/) |
-| Filebird | Media Library Organizer | [WP Plugin Directory](https://wordpress.org/plugins/filebird/) / [Docs](https://ninjateam.gitbook.io/filebird) |
-| Melapress Login Security | Allows enforcement of login rules | [Website](https://melapress.com/wordpress-login-security/) / [Docs](https://melapress.com/support/kb/category/login-security-plugin/) |
-| Rank Math | SEO Tool | [Website](https://rankmath.com/) |
-
-<i>*To use ACF Pro, you must first purchase a license key and authenticate using `auth.json`.</i>
+See the [README](https://github.com/The-Devoted/devoted-wp-start) for a complete list of plugins currently installed by the project.
 
 ## Adding Plugins
 
@@ -158,6 +150,8 @@ Re-run `composer install`:
 Remember to execute it within the Docker container: `$ docker exec wordpress composer install`
 
 ### Requiring ACF Pro
+
+The Starter Kit comes with a basic scaffold for custom fields, options pages, custom post types, and custom taxonomies. Should your project require a more elaborate custom field solution, purchase an ACF Pro license for the project.
 
 https://www.advancedcustomfields.com/resources/installing-acf-pro-with-composer/
 
