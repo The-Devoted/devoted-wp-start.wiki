@@ -4,7 +4,7 @@ The Starter Kit uses [Composer](https://getcomposer.org/) to manage WordPress pl
 
 The project requires the following plugins via composer.
 
-See the [README](https://github.com/The-Devoted/devoted-wp-start) for a complete list of plugins currently installed by the project.
+See [Plugins](https://github.com/The-Devoted/devoted-wp-start/wiki/Plugins) for a complete list of plugins currently installed by the project.
 
 ## Adding Plugins
 
