@@ -12,12 +12,14 @@ Start here 👋 when developing a new Devoted WordPress project.
 
 - [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
 - [Docker Environment](https://github.com/The-Devoted/devoted-wp-start/wiki/Docker-Environment)
+- [Local Environment Utility](https://github.com/The-Devoted/devoted-wp-start/wiki/Local-Environment-Utility)
 - [Using Composer](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Composer)
 - [Using Tugboat](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Tugboat)
 - [Sending Emails with Fluent SMTP](https://github.com/The-Devoted/devoted-wp-start/wiki/Sending-Emails-with-Fluent-SMTP)
 
 ### WordPress Development Topics
 
+- [Plugins](https://github.com/The-Devoted/devoted-wp-start/wiki/Plugins)
 - [Changed WordPress Defaults](https://github.com/The-Devoted/devoted-wp-start/wiki/Changed-WordPress-Defaults)
 - [Custom Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Custom-Variables)
 
@@ -43,8 +45,9 @@ The Starter Kit uses the following tools and dependencies:
 | Package Management | [Composer](https://getcomposer.org/) | [Composer Docs](https://getcomposer.org/doc/) [WPackagist](https://wpackagist.org/) |
 | CLI | [WP-CLI](https://wp-cli.org/) | [Available Commands](https://developer.wordpress.org/cli/commands/) |
 | JavaScript Environment | [Node.js](https://nodejs.org/en) | [Node Docs](https://nodejs.org/docs/latest/api/) [NPM Docs](https://docs.npmjs.com/) |
+| Local Environment Utility | `db_utils.sh` | [DB Utility Wiki Page](https://github.com/The-Devoted/devoted-wp-start/wiki/Local-Environment-Utility) |
 | Remote Testing Previews | [Tugboat](https://www.tugboatqa.com/) | [Tugboat Docs](https://docs.tugboatqa.com/) |
-| WordPress Plugins | See [Plugins]() for a complete list. | |
+| WordPress Plugins | See [Plugins](https://github.com/The-Devoted/devoted-wp-start/wiki/Plugins) for a complete list. | |
 
 _The guides in this wiki are not meant to replace documentation for these tools._ Please see each component's docs for usage details and available commands.
 
