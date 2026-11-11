@@ -4,8 +4,6 @@
 
 Start here 👋 when developing a new Devoted WordPress project.
 
-_These docs are a work in progress._
-
 ## Table of Contents
 
 - [Getting Started Guide](#getting-started-guide)
@@ -32,6 +30,23 @@ _These docs are a work in progress._
 ### Documentation, Training, and Handoff
 
 - [Training Topics](https://github.com/The-Devoted/devoted-wp-start/wiki/Training-Topics)
+
+## Project Components & Dependencies
+
+The Starter Kit uses the following tools and dependencies:
+
+| Component | Software | Documentation |
+|---|---|---|
+| CMS | [WordPress](https://wordpress.org) | [WP Docs](https://wordpress.org/documentation/) [Learn WP Lessons](https://learn.wordpress.org/) |
+| Database | [MariaDB](https://mariadb.org) | [MariaDB Docs](https://mariadb.org/documentation/) |
+| Database GUI | [phpMyAdmin](https://www.phpmyadmin.net) | [phpMyAdmin Docs](https://www.phpmyadmin.net/docs/) |
+| Package Management | [Composer](https://getcomposer.org/) | [Composer Docs](https://getcomposer.org/doc/) [WPackagist](https://wpackagist.org/) |
+| CLI | [WP-CLI](https://wp-cli.org/) | [Available Commands](https://developer.wordpress.org/cli/commands/) |
+| JavaScript Environment | [Node.js](https://nodejs.org/en) | [Node Docs](https://nodejs.org/docs/latest/api/) [NPM Docs](https://docs.npmjs.com/) |
+| Remote Testing Previews | [Tugboat](https://www.tugboatqa.com/) | [Tugboat Docs](https://docs.tugboatqa.com/) |
+| WordPress Plugins | See [Plugins]() for a complete list. | |
+
+_The guides in this wiki are not meant to replace documentation for these tools._ Please see each component's docs for usage details and available commands.
 
 ---
 
