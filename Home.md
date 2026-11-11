@@ -35,6 +35,7 @@ _These docs are a work in progress._
 ### Environment and Devops Guides
 
 - [Environment Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Environment-Variables)
+- [Docker Environment]()
 - [Using Composer](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Composer)
 - [Using Tugboat](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Tugboat)
 - [Sending Emails with Fluent SMTP](https://github.com/The-Devoted/devoted-wp-start/wiki/Sending-Emails-with-Fluent-SMTP)
@@ -54,8 +55,8 @@ _These docs are a work in progress._
 
 - [Training Topics](https://github.com/The-Devoted/devoted-wp-start/wiki/Training-Topics)
 
-----
+---
 
 ## CSS Class Prefix
 
-Where possible, the Devoted Theme leverages WordPress's core functionality and native blocks. In cases where this is not possible and custom styles are required, we prefix classes with `.dvo-`. This prefix helps developers identify the source of changes. This prefix is **not** currently used for block variants.
+Where possible, the Devoted Theme leverages WordPress's core functionality and native blocks. In cases where this is not possible and custom styles are required, we prefix classes with `.dvo--`. This prefix helps developers identify the source of changes. This prefix is **not** currently used for block variants.
