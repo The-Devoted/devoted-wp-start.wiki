@@ -1,4 +1,13 @@
-tktk_intro
+Training should focus on reviewing the [Website User Guide](https://devoted-wp-start.the-devoted.dev/website-user-guide/).
+
+When cloning the project, update the User Guide to reflect values for your project. Add details to your projects user guide that describe:
+
+- Design library elements (what gets set in `theme.json`)
+- All available theme patterns
+- All custom blocks created in the theme
+  - Add readmes or usage guides where necessary.
+- Any special cases or unusual changes made to meet the site's requirements.
+- Links to the project's GitHub board and issue templates.
 
 ## Accessibility in Content
 
