@@ -15,6 +15,7 @@ Start here 👋 when developing a new Devoted WordPress project.
 - [Local Environment Utility](https://github.com/The-Devoted/devoted-wp-start/wiki/Local-Environment-Utility)
 - [Using Composer](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Composer)
 - [Using Tugboat](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Tugboat)
+- [End-to-End Testing](https://github.com/The-Devoted/devoted-wp-start/wiki/End%E2%80%90to%E2%80%90End-Testing)
 - [Sending Emails with Fluent SMTP](https://github.com/The-Devoted/devoted-wp-start/wiki/Sending-Emails-with-Fluent-SMTP)
 
 ### WordPress Development Topics
@@ -46,6 +47,7 @@ The Starter Kit uses the following tools and dependencies:
 | CLI | [WP-CLI](https://wp-cli.org/) | [Available Commands](https://developer.wordpress.org/cli/commands/) |
 | JavaScript Environment | [Node.js](https://nodejs.org/en) | [Node Docs](https://nodejs.org/docs/latest/api/) [NPM Docs](https://docs.npmjs.com/) |
 | Local Environment Utility | `db_utils.sh` | [DB Utility Wiki Page](https://github.com/The-Devoted/devoted-wp-start/wiki/Local-Environment-Utility) |
+| End to End Testing | [Playwright](https://playwright.dev) | [Playwright Docs](https://playwright.dev/docs/intro) |
 | Remote Testing Previews | [Tugboat](https://www.tugboatqa.com/) | [Tugboat Docs](https://docs.tugboatqa.com/) |
 | WordPress Plugins | See [Plugins](https://github.com/The-Devoted/devoted-wp-start/wiki/Plugins) for a complete list. | |
 
