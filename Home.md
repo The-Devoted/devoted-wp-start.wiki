@@ -17,6 +17,7 @@ Start here 👋 when developing a new Devoted WordPress project.
 - [Using Tugboat](https://github.com/The-Devoted/devoted-wp-start/wiki/Using-Tugboat)
 - [End-to-End Testing](https://github.com/The-Devoted/devoted-wp-start/wiki/End%E2%80%90to%E2%80%90End-Testing)
 - [Sending Emails with Fluent SMTP](https://github.com/The-Devoted/devoted-wp-start/wiki/Sending-Emails-with-Fluent-SMTP)
+- [Deployment](https://github.com/The-Devoted/devoted-wp-start/wiki/Deployment)
 
 ### WordPress Development
 
