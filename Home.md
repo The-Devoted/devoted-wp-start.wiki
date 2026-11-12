@@ -23,6 +23,7 @@ Start here 👋 when developing a new Devoted WordPress project.
 - [Plugins](https://github.com/The-Devoted/devoted-wp-start/wiki/Plugins)
 - [Changed WordPress Defaults](https://github.com/The-Devoted/devoted-wp-start/wiki/Changed-WordPress-Defaults)
 - [Custom Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Custom-Variables)
+- [Custom Content Scaffolding](https://github.com/The-Devoted/devoted-wp-start/wiki/Custom-Content-Scaffolding): custom fields, taxonomies, options pages, etc.
 
 #### Theme Features
 
