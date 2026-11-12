@@ -31,7 +31,6 @@ Start here 👋 when developing a new Devoted WordPress project.
 - [Templates & Parts](https://github.com/The-Devoted/devoted-wp-start/wiki/Templates-&-Parts)
 - [Navigation](https://github.com/The-Devoted/devoted-wp-start/wiki/Navigation)
 - [Custom Blocks](https://github.com/The-Devoted/devoted-wp-start/wiki/Custom-Blocks)
-- [Patterns]()
 
 ### Documentation, Training, and Handoff
 
