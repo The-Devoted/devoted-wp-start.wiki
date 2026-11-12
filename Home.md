@@ -18,16 +18,17 @@ Start here 👋 when developing a new Devoted WordPress project.
 - [End-to-End Testing](https://github.com/The-Devoted/devoted-wp-start/wiki/End%E2%80%90to%E2%80%90End-Testing)
 - [Sending Emails with Fluent SMTP](https://github.com/The-Devoted/devoted-wp-start/wiki/Sending-Emails-with-Fluent-SMTP)
 
-### WordPress Development Topics
+### WordPress Development
 
 - [Plugins](https://github.com/The-Devoted/devoted-wp-start/wiki/Plugins)
 - [Changed WordPress Defaults](https://github.com/The-Devoted/devoted-wp-start/wiki/Changed-WordPress-Defaults)
 - [Custom Variables](https://github.com/The-Devoted/devoted-wp-start/wiki/Custom-Variables)
 
-### Theme Features
+#### Theme Features
 
 - [Templates & Parts](https://github.com/The-Devoted/devoted-wp-start/wiki/Templates-&-Parts)
 - [Navigation](https://github.com/The-Devoted/devoted-wp-start/wiki/Navigation)
+- [Custom Blocks](https://github.com/The-Devoted/devoted-wp-start/wiki/Custom-Blocks)
 - [Patterns]()
 
 ### Documentation, Training, and Handoff
