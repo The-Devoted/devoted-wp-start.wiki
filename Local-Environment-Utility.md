@@ -1,7 +1,7 @@
 # Local Environment Utility
 
 `db_utils.sh` refreshes the local database and `wp-content/uploads` from the
-Digital Ocean droplet, using wp-cli and `rsync` for assets.
+remote host, using wp-cli and `rsync` for assets.
 
 To setup DB Utils:
 
